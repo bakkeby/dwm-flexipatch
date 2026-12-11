@@ -66,6 +66,14 @@ static const int bar_height              = 0;   /* 0 means derive from font, >= 
 static const int vertpad                 = 10;  /* vertical padding of bar */
 static const int sidepad                 = 10;  /* horizontal padding of bar */
 #endif // BAR_PADDING_PATCH
+#if BAR_DWMLOGO_PATCH
+/* minimum size is 12x5 (width/height), scaling maintains ratio */
+/* for reserved size of 52x24, actual logo size is 48x20 */
+static const int dwmlogowidth           = 52;  /* reserved width for logo */
+static const int dwmlogoheight          = 24;  /* reserved height for logo */
+static const int dwmlogovpad            = 2;   /* vertical padding of logo */
+static const int dwmlogohpad            = 2;   /* horizontal padding of logo */
+#endif // BAR_DWMLOGO_PATCH
 #if BAR_WINICON_PATCH
 #define ICONSIZE 20    /* icon size */
 #define ICONSPACING 5  /* space between icon and title */
@@ -574,6 +582,9 @@ static const Inset default_inset = {
  */
 static const BarRule barrules[] = {
 	/* monitor   bar    alignment         widthfunc                 drawfunc                clickfunc                hoverfunc                name */
+  #if BAR_DWMLOGO_PATCH
+	{ -1,        0,     BAR_ALIGN_LEFT,   width_dwmlogo,            draw_dwmlogo,           click_dwmlogo,           NULL,                    "dwmlogo" },
+  #endif // BAR_DWMLOGO_PATCH
 	#if BAR_STATUSBUTTON_PATCH
 	{ -1,        0,     BAR_ALIGN_LEFT,   width_stbutton,           draw_stbutton,          click_stbutton,          NULL,                    "statusbutton" },
 	#endif // BAR_STATUSBUTTON_PATCH
