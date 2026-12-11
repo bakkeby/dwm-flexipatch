@@ -149,6 +149,9 @@
 #if DRAGMFACT_PATCH
 #include "dragmfact.h"
 #endif
+#if BAR_DWMLOGO_PATCH
+#include "bar_dwmlogo.h"
+#endif
 #if DWMC_PATCH
 #include "dwmc.h"
 #elif FSIGNAL_PATCH

@@ -655,6 +655,11 @@
  */
 #define DRAGMFACT_PATCH 0
 
+/* Text DWM logo in the bar (clickable).
+ * The text logo is scaled and drawn using drw_rect.
+ */
+#define BAR_DWMLOGO_PATCH 1
+
 /* Simple dwmc client using a fork of fsignal to communicate with dwm.
  * To use this either copy the patch/dwmc shell script to somewhere in your path or
  * uncomment the following line in Makefile:

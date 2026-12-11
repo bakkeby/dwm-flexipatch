@@ -372,6 +372,9 @@
 #if DRAGMFACT_PATCH
 #include "dragmfact.c"
 #endif
+#if BAR_DWMLOGO_PATCH
+#include "bar_dwmlogo.c"
+#endif
 #if SEAMLESS_RESTART_PATCH
 #include "seamless_restart.c"
 #endif
