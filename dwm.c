@@ -238,6 +238,9 @@ enum {
 	#if BAR_STATUSBUTTON_PATCH
 	ClkButton,
 	#endif // BAR_STATUSBUTTON_PATCH
+	#if CLOCK_PATCH
+	ClkClockText,
+	#endif // CLOCK_PATCH
 	#if TAB_PATCH
 	ClkTabBar,
 	#endif // TAB_PATCH
@@ -783,6 +786,9 @@ static char stext[1024];
 #else
 static char stext[512];
 #endif // BAR_PANGO_PATCH | BAR_STATUS2D_PATCH
+#if CLOCK_PATCH
+static char clocktext[32];
+#endif // CLOCK_PATCH
 #if BAR_EXTRASTATUS_PATCH || BAR_STATUSCMD_PATCH
 #if BAR_STATUS2D_PATCH
 static char rawstext[1024];
@@ -5556,6 +5562,26 @@ main(int argc, char *argv[])
 		die("dwm: cannot get xcb connection\n");
 	#endif // SWALLOW_PATCH
 	checkotherwm();
+	#if CLOCK_PATCH
+	pthread_t clockthread;
+	pthread_mutexattr_t clocklock_attr;
+	atomic_store(&runclock, false);
+	if (!pthread_mutexattr_init(&clocklock_attr)) {
+		if (!pthread_mutexattr_setrobust(&clocklock_attr, PTHREAD_MUTEX_ROBUST)) {
+			atomic_store(&runclock, true);
+			pthread_mutex_init(&clocklock, &clocklock_attr);
+		}
+		pthread_mutexattr_destroy(&clocklock_attr);
+	}
+	if (!atomic_load(&runclock)) {
+		atomic_store(&runclock, true);
+		pthread_mutex_init(&clocklock, NULL);
+	}
+	pthread_cond_init(&wakeclock, NULL);
+
+	if (pthread_create(&clockthread, NULL, updateclock, NULL))
+		atomic_store(&runclock, false);
+	#endif // CLOCK_PATCH
 	#if XRESOURCES_PATCH || XRDB_PATCH
 	XrmInitialize();
 	load_xresources();
@@ -5577,8 +5603,25 @@ main(int argc, char *argv[])
 	runautostart();
 	#endif
 	run();
+	#if CLOCK_PATCH
+	/* runclock indicates whether the thread is running */
+	if (atomic_load(&runclock)) {
+		/* tell the thread to quit then finish other cleanup */
+		atomic_store(&runclock, false);
+		pthread_cond_signal(&wakeclock);
+	}
+	else atomic_store(&runclock, true);
+	/* runclock now indicates whether there was a failure in thread creation */
+	#endif // CLOCK_PATCH
 	cleanup();
 	XCloseDisplay(dpy);
+	#if CLOCK_PATCH
+	/* complete cleanup, join the thread and destroy pthread inits */
+	if (!atomic_load(&runclock))
+		pthread_join(clockthread, NULL);
+	pthread_cond_destroy(&wakeclock);
+	pthread_mutex_destroy(&clocklock);
+	#endif // CLOCK_PATCH
 	#if RESTARTSIG_PATCH
 	if (restart)
 		execvp(argv[0], argv);

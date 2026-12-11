@@ -122,6 +122,9 @@
 #if BANISH_PATCH
 #include "banish.c"
 #endif
+#if CLOCK_PATCH
+#include "clock.c"
+#endif
 #if CFACTS_PATCH
 #include "cfacts.c"
 #endif

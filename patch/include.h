@@ -125,6 +125,9 @@
 #if CFACTS_PATCH
 #include "cfacts.h"
 #endif
+#if CLOCK_PATCH
+#include "clock.h"
+#endif
 #if CMDCUSTOMIZE_PATCH
 #include "cmdcustomize.h"
 #endif
