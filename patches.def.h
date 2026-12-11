@@ -589,6 +589,13 @@
  */
 #define CFACTS_PATCH 0
 
+/* This patch has a background thread write the time to a text buffer.
+ * This is an alternative to having an external script write to status text.
+ * Requires pthreads and atomic, checks the time every frequency seconds.
+ * For format of time string see `man 3 strftime`.
+ */
+#define CLOCK_PATCH 1
+
 /* This patch allows color attributes to be set through the command line.
  * https://dwm.suckless.org/patches/cmdcustomize/
  */
