@@ -19,6 +19,8 @@ Browsing patches? There is a [map of patches](https://coggle.it/diagram/X9IiSSM6
 
 ### Changelog:
 
+2026-12-13 - Added the bardwmlogo patch
+
 2026-05-17 - Added the dragfact patch
 
 2025-10-30 - Added the movecenter patch
@@ -317,6 +319,9 @@ Browsing patches? There is a [map of patches](https://coggle.it/diagram/X9IiSSM6
 
    - [bar_border](https://codemadness.org/paste/dwm-border-bar.patch)
       - adds a border around the bar similarly to how client windows have borders
+
+   - [bardwmlogo](https://dwm.suckless.org/patches/bardwmlogo/)
+      - adds a "dwm" logo in the bar
 
    - [bar_height](https://dwm.suckless.org/patches/bar_height/)
       - allows the bar height to be explicitly set rather than being derived from font

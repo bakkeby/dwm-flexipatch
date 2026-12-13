@@ -15,6 +15,9 @@
 #if BAR_DWMBLOCKS_PATCH && BAR_STATUSCMD_PATCH
 #include "bar_dwmblocks.c"
 #endif
+#if BAR_DWMLOGO_PATCH
+#include "bar_dwmlogo.c"
+#endif
 #if BAR_EWMHTAGS_PATCH
 #include "bar_ewmhtags.c"
 #endif
@@ -371,9 +374,6 @@
 #endif
 #if DRAGMFACT_PATCH
 #include "dragmfact.c"
-#endif
-#if BAR_DWMLOGO_PATCH
-#include "bar_dwmlogo.c"
 #endif
 #if SEAMLESS_RESTART_PATCH
 #include "seamless_restart.c"

@@ -1,4 +1,6 @@
-int width_dwmlogo(Bar *bar, BarArg *a) { return dwmlogowidth; }
+int width_dwmlogo(Bar *bar, BarArg *a) {
+	return dwmlogowidth;
+}
 
 int draw_dwmlogo(Bar *bar, BarArg *a) {
 	const int x = a->x;
