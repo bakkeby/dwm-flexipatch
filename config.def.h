@@ -417,6 +417,13 @@ static char *statuscolors[][ColCount] = {
 };
 #endif // BAR_POWERLINE_STATUS_PATCH
 
+#if BAR_CLOCK_PATCH
+/* see man 3 strftime for format strings */
+static const char strftime_format[] = "%a %d %b %R";
+/* clock update frequency (in seconds) */
+static const int clockthreadfrequency = 3;
+#endif // BAR_CLOCK_PATCH
+
 #if BAR_LAYOUTMENU_PATCH
 static const char *layoutmenu_cmd = "layoutmenu.sh";
 #endif
@@ -574,9 +581,9 @@ static const Inset default_inset = {
  */
 static const BarRule barrules[] = {
 	/* monitor   bar    alignment         widthfunc                 drawfunc                clickfunc                hoverfunc                name */
-  #if CLOCK_PATCH
-  { -1, 0, BAR_ALIGN_RIGHT, width_clock, draw_clock, click_clock, NULL, "clock" },
-  #endif // CLOCK_PATCH
+	#if BAR_CLOCK_PATCH
+	{ -1,        0,     BAR_ALIGN_RIGHT,  width_clock,              draw_clock,             click_clock,             NULL,                    "clock" },
+	#endif // BAR_CLOCK_PATCH
 	#if BAR_STATUSBUTTON_PATCH
 	{ -1,        0,     BAR_ALIGN_LEFT,   width_stbutton,           draw_stbutton,          click_stbutton,          NULL,                    "statusbutton" },
 	#endif // BAR_STATUSBUTTON_PATCH
@@ -1043,12 +1050,6 @@ ResourcePref resources[] = {
 };
 #endif // XRESOURCES_PATCH
 
-#if CLOCK_PATCH
-/* see `man 3 strftime` for format strings */
-static const char strftime_format[] = "%a %d %b %R";
-/* clock update frequency (in seconds) */
-static const int clockthreadfrequency = 3;
-#endif // CLOCK_PATCH
 static const Key keys[] = {
 	/* modifier                     key            function                argument */
 	#if KEYMODES_PATCH

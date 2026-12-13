@@ -16,3 +16,6 @@ static void *updateclock(void *arg);
 static int width_clock(Bar *bar, BarArg *a);
 static int draw_clock(Bar *bar, BarArg *a);
 static int click_clock(Bar *bar, Arg *arg, BarArg *a);
+static void init_clock(void);
+static void stop_clock(void);
+static void cleanup_clock(void);

@@ -21,6 +21,16 @@
  */
 #define BAR_AWESOMEBAR_PATCH 0
 
+/* This patch has a background thread write the time to a text buffer.
+ * This is an alternative to having an external script write to status text.
+ * Requires pthreads and atomic, checks the time every frequency seconds.
+ * For format of time string see man 3 strftime.
+ *
+ * Adds a ClkClockText click action that can be bound in the buttons array for
+ * custom click behaviour.
+ */
+#define BAR_CLOCK_PATCH 0
+
 /* This patch depends on statuscmd patch and adds integration with a (patched)
  * dwmblocks instance to give a clickable status bar. One must not necessarily
  * have to use dwmblocks for this feature, any status updater that has support
@@ -588,13 +598,6 @@
  * https://dwm.suckless.org/patches/cfacts/
  */
 #define CFACTS_PATCH 0
-
-/* This patch has a background thread write the time to a text buffer.
- * This is an alternative to having an external script write to status text.
- * Requires pthreads and atomic, checks the time every frequency seconds.
- * For format of time string see `man 3 strftime`.
- */
-#define CLOCK_PATCH 1
 
 /* This patch allows color attributes to be set through the command line.
  * https://dwm.suckless.org/patches/cmdcustomize/

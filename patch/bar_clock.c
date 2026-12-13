@@ -1,6 +1,11 @@
+static char clocktext[32];
+pthread_t clockthread;
+pthread_mutexattr_t clocklock_attr;
+
 int width_clock(Bar *bar, BarArg *a) {
 	return TEXTWM(clocktext);
 }
+
 int draw_clock(Bar *bar, BarArg *a) {
 	int x = 0;
 	if (atomic_load(&runclock)) {
@@ -10,9 +15,49 @@ int draw_clock(Bar *bar, BarArg *a) {
 	}
 	return x;
 }
+
 int click_clock(Bar *bar, Arg *arg, BarArg *a) {
 	return ClkClockText;
 }
+
+void init_clock(void) {
+	atomic_store(&runclock, false);
+	if (!pthread_mutexattr_init(&clocklock_attr)) {
+		if (!pthread_mutexattr_setrobust(&clocklock_attr, PTHREAD_MUTEX_ROBUST)) {
+			atomic_store(&runclock, true);
+			pthread_mutex_init(&clocklock, &clocklock_attr);
+		}
+		pthread_mutexattr_destroy(&clocklock_attr);
+	}
+	if (!atomic_load(&runclock)) {
+		atomic_store(&runclock, true);
+		pthread_mutex_init(&clocklock, NULL);
+	}
+	pthread_cond_init(&wakeclock, NULL);
+
+	if (pthread_create(&clockthread, NULL, updateclock, NULL))
+		atomic_store(&runclock, false);
+}
+
+void stop_clock(void) {
+	/* runclock indicates whether the thread is running */
+	if (atomic_load(&runclock)) {
+		/* tell the thread to quit then finish other cleanup */
+		atomic_store(&runclock, false);
+		pthread_cond_signal(&wakeclock);
+	}
+	else atomic_store(&runclock, true);
+	/* runclock now indicates whether there was a failure in thread creation */
+}
+
+void cleanup_clock(void) {
+	/* complete cleanup, join the thread and destroy pthread inits */
+	if (!atomic_load(&runclock))
+		pthread_join(clockthread, NULL);
+	pthread_cond_destroy(&wakeclock);
+	pthread_mutex_destroy(&clocklock);
+}
+
 void *updateclock(void *arg) {
 	(void)arg;
 	/* we lock the clocktext */

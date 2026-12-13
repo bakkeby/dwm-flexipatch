@@ -19,6 +19,8 @@ Browsing patches? There is a [map of patches](https://coggle.it/diagram/X9IiSSM6
 
 ### Changelog:
 
+2026-12-13 - Added the bar clock patch
+
 2026-05-17 - Added the dragfact patch
 
 2025-10-30 - Added the movecenter patch
@@ -347,6 +349,10 @@ Browsing patches? There is a [map of patches](https://coggle.it/diagram/X9IiSSM6
    - [clientindicators](https://dwm.suckless.org/patches/clientindicators/)
       - draws a dot indicator overlayed on each tag icon for each client
       - the selected client is drawn as a larger horizontal line
+
+   - clock
+      - a clock bar module that updates via a thread process rather than through an external script
+      - adds the ClkClockText click action that can be bound for custom click behaviour
 
    - [cmdcustomize](https://dwm.suckless.org/patches/cmdcustomize/)
       - allows color attributes to be set through the command line
