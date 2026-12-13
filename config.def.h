@@ -425,6 +425,13 @@ static char *statuscolors[][ColCount] = {
 };
 #endif // BAR_POWERLINE_STATUS_PATCH
 
+#if BAR_CLOCK_PATCH
+/* see man 3 strftime for format strings */
+static const char strftime_format[] = "%a %d %b %R";
+/* clock update frequency (in seconds) */
+static const int clockthreadfrequency = 3;
+#endif // BAR_CLOCK_PATCH
+
 #if BAR_LAYOUTMENU_PATCH
 static const char *layoutmenu_cmd = "layoutmenu.sh";
 #endif
@@ -582,6 +589,9 @@ static const Inset default_inset = {
  */
 static const BarRule barrules[] = {
 	/* monitor   bar    alignment         widthfunc                 drawfunc                clickfunc                hoverfunc                name */
+	#if BAR_CLOCK_PATCH
+	{ -1,        0,     BAR_ALIGN_RIGHT,  width_clock,              draw_clock,             click_clock,             NULL,                    "clock" },
+	#endif // BAR_CLOCK_PATCH
 	#if BAR_DWMLOGO_PATCH
 	{ -1,        0,     BAR_ALIGN_LEFT,   width_dwmlogo,            draw_dwmlogo,           click_dwmlogo,           NULL,                    "dwmlogo" },
 	#endif // BAR_DWMLOGO_PATCH
