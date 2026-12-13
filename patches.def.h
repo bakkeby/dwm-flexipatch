@@ -53,6 +53,14 @@
  */
 #define BAR_DWMBLOCKS_SIGUSR1_PATCH 0
 
+/* Text DWM logo in the bar.
+ * The text logo is scaled and drawn using drw_rect.
+ * Click functionality can be manually customised in function click_dwmlogo.
+ *
+ * https://dwm.suckless.org/patches/bardwmlogo/
+ */
+#define BAR_DWMLOGO_PATCH 0
+
 /* This patch shows the titles of all visible windows in the status bar
  * (as opposed to showing only the selected one).
  * Awesomebar takes precedence over fancybar. Fancybar takes precedence over
