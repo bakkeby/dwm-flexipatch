@@ -59,8 +59,10 @@ runautostart(void)
 		free(pathpfx);
 	}
 
-	if (access(path, X_OK) == 0)
-		system(path);
+	if (access(path, X_OK) == 0) {
+		if (system(path))
+			fprintf(stderr, "autostart warning: \"%s\" exited non-zero\n", path);
+	}
 
 	/* now the non-blocking script */
 	if (sprintf(path, "%s/%s", pathpfx, autostartsh) <= 0) {
@@ -68,8 +70,10 @@ runautostart(void)
 		free(pathpfx);
 	}
 
-	if (access(path, X_OK) == 0)
-		system(strcat(path, " &"));
+	if (access(path, X_OK) == 0) {
+		if (system(strcat(path, " &")))
+			fprintf(stderr, "autostart warning: \"%s &\" exited non-zero\n", path);
+	}
 
 	free(pathpfx);
 	free(path);

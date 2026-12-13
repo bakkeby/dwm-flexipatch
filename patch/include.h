@@ -18,6 +18,9 @@
 #if BAR_DWMBLOCKS_PATCH && BAR_STATUSCMD_PATCH
 #include "bar_dwmblocks.h"
 #endif
+#if BAR_DWMLOGO_PATCH
+#include "bar_dwmlogo.h"
+#endif
 #if BAR_EWMHTAGS_PATCH
 #include "bar_ewmhtags.h"
 #endif
