@@ -244,6 +244,9 @@ enum {
 	#if BAR_CLOCK_PATCH
 	ClkClockText,
 	#endif // BAR_CLOCK_PATCH
+	#if BAR_DWMLOGO_PATCH
+	ClkLogo,
+	#endif // BAR_DWMLOGO_PATCH
 	#if TAB_PATCH
 	ClkTabBar,
 	#endif // TAB_PATCH
