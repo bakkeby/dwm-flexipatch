@@ -65,7 +65,9 @@
 
 /* Text DWM logo in the bar.
  * The text logo is scaled and drawn using drw_rect.
- * Click functionality can be manually customised in function click_dwmlogo.
+ *
+ * Adds a ClkLogo click action that can be bound in the buttons array for
+ * custom click behaviour.
  *
  * https://dwm.suckless.org/patches/bardwmlogo/
  */

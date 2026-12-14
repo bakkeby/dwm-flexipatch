@@ -28,5 +28,5 @@ int draw_dwmlogo(Bar *bar, BarArg *a) {
 }
 
 int click_dwmlogo(Bar *bar, Arg *arg, BarArg *a) {
-	return 0;
+	return ClkLogo;
 }
