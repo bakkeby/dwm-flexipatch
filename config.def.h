@@ -1532,9 +1532,9 @@ static const Command commands[] = {
 #endif //
 static const Button buttons[] = {
 	/* click                event mask           button          function        argument */
-	#if BAR_ALSA_PATCH
-	{ ClkAlsaButton,        0,                   Button1,        launch_alsa_slider, {0} },
-	#endif // BAR_ALSA_PATCH
+	#if BAR_ALSA_PATCH && BAR_ALSABUTTON_PATCH
+	{ ClkAlsaButton,        0,                   Button1,        launch_alsabar, {0} },
+	#endif // BAR_ALSA_PATCH | BAR_ALSABUTTON_PATCH
 	#if BAR_STATUSBUTTON_PATCH
 	{ ClkButton,            0,                   Button1,        spawn,          {.v = dmenucmd } },
 	#endif // BAR_STATUSBUTTON_PATCH

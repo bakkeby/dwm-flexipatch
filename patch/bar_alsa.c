@@ -81,9 +81,48 @@ int draw_alsabar(Bar *bar, BarArg *a) {
 	return drw_text(drw, a->x, a->y, a->w, a->h, lrpad / 2, alsatext, 0, True);
 }
 
-#if BAR_ALSABUTTON_PATCH
 int click_alsabar(Bar *bar, Arg *arg, BarArg *a) {
 	return ClkAlsaButton;
+}
+
+#if BAR_ALSABUTTON_PATCH
+
+void launch_alsabar(const Arg *arg) {
+	alsa_init();
+	if (!mixer)
+		return;
+	const int x = alsaslider_x;
+	const int y = alsaslider_y;
+	long vol, min, max;
+	int muted;
+
+	/* assuming front-left matches any others for mute and volume */
+	/* set mute to negative if we can't get it or some error */
+	if (!snd_mixer_selem_has_playback_switch(elem) ||
+			snd_mixer_selem_get_playback_switch(elem,
+																					SND_MIXER_SCHN_FRONT_LEFT,
+																					&muted) < 0)
+		muted = -1;
+	int err = snd_mixer_selem_get_playback_volume_range(elem, &min, &max);
+	if (err < 0) {
+		fprintf(stderr, "ALSA mixer operation failed: %s\n", snd_strerror(err));
+		alsa_exit();
+		return;
+	}
+	if (max==min) {
+		fprintf(stderr, "Could not determine a usable volume range\n");
+		alsa_exit();
+		return;
+	}
+	err = snd_mixer_selem_get_playback_volume(elem,
+																						SND_MIXER_SCHN_FRONT_LEFT,
+																						&vol);
+	if (err < 0) {
+		fprintf(stderr, "ALSA mixer operation failed: %s\n", snd_strerror(err));
+		alsa_exit();
+		return;
+	}
+	run_slider(x, y, vol, min, max, muted);
 }
 
 long slider_value(int y, int top, int height, long min, long max) {
@@ -296,43 +335,5 @@ void run_slider(int x, int y, long vol, long min, long max, int muted) {
 	XUngrabKeyboard(dpy, CurrentTime);
 	XUngrabPointer(dpy, CurrentTime);
 	XDestroyWindow(dpy, window);
-}
-
-void launch_alsa_slider(const Arg *arg) {
-	alsa_init();
-	if (!mixer)
-		return;
-	const int x = alsaslider_x;
-	const int y = alsaslider_y;
-	long vol, min, max;
-	int muted;
-
-	/* assuming front-left matches any others for mute and volume */
-	/* set mute to negative if we can't get it or some error */
-	if (!snd_mixer_selem_has_playback_switch(elem) ||
-			snd_mixer_selem_get_playback_switch(elem,
-																					SND_MIXER_SCHN_FRONT_LEFT,
-																					&muted) < 0)
-		muted = -1;
-	int err = snd_mixer_selem_get_playback_volume_range(elem, &min, &max);
-	if (err < 0) {
-		fprintf(stderr, "ALSA mixer operation failed: %s\n", snd_strerror(err));
-		alsa_exit();
-		return;
-	}
-	if (max==min) {
-		fprintf(stderr, "Could not determine a usable volume range\n");
-		alsa_exit();
-		return;
-	}
-	err = snd_mixer_selem_get_playback_volume(elem,
-																						SND_MIXER_SCHN_FRONT_LEFT,
-																						&vol);
-	if (err < 0) {
-		fprintf(stderr, "ALSA mixer operation failed: %s\n", snd_strerror(err));
-		alsa_exit();
-		return;
-	}
-	run_slider(x, y, vol, min, max, muted);
 }
 #endif // BAR_ALSABUTTON_PATCH
