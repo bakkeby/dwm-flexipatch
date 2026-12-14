@@ -595,6 +595,9 @@ static const BarRule barrules[] = {
 	#if BAR_DWMLOGO_PATCH
 	{ -1,        0,     BAR_ALIGN_LEFT,   width_dwmlogo,            draw_dwmlogo,           click_dwmlogo,           NULL,                    "dwmlogo" },
 	#endif // BAR_DWMLOGO_PATCH
+	#if BAR_ALSA_PATCH
+	{ -1,        0,     BAR_ALIGN_RIGHT,  width_alsabar,            draw_alsabar,           click_alsabar,           NULL,                    "alsabar" },
+	#endif // BAR_ALSA_PATCH
 	#if BAR_STATUSBUTTON_PATCH
 	{ -1,        0,     BAR_ALIGN_LEFT,   width_stbutton,           draw_stbutton,          click_stbutton,          NULL,                    "statusbutton" },
 	#endif // BAR_STATUSBUTTON_PATCH
@@ -1061,6 +1064,23 @@ ResourcePref resources[] = {
 };
 #endif // XRESOURCES_PATCH
 
+#if BAR_ALSA_PATCH
+/* alsa device */
+static const char *alsamixer_device="default";
+static const char *alsacontrol_name="Master";
+/* padding between slider elements and window edge */
+static const int alsabar_hpad = 2;
+static const int alsabar_vpad = 4;
+/* internal spacing between slider elements */
+static const int alsabar_spacing = 4;
+/* width of the slider window */
+static const int alsabar_width = 32;
+/* width and height of the slider's bar */
+static const int alsabar_slider_width = 8;
+static const int alsabar_slider_height = 50;
+/* side length of slider's mute box square */
+const int alsabar_muteboxsz = 10;
+#endif // BAR_ALSA_PATCH
 static const Key keys[] = {
 	/* modifier                     key            function                argument */
 	#if KEYMODES_PATCH
@@ -1512,6 +1532,9 @@ static const Command commands[] = {
 #endif //
 static const Button buttons[] = {
 	/* click                event mask           button          function        argument */
+	#if BAR_ALSA_PATCH && BAR_ALSABUTTON_PATCH
+	{ ClkAlsaButton,        0,                   Button1,        launch_alsabar, {0} },
+	#endif // BAR_ALSA_PATCH | BAR_ALSABUTTON_PATCH
 	#if BAR_STATUSBUTTON_PATCH
 	{ ClkButton,            0,                   Button1,        spawn,          {.v = dmenucmd } },
 	#endif // BAR_STATUSBUTTON_PATCH

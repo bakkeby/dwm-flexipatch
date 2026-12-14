@@ -235,6 +235,9 @@ enum {
 #endif // SEAMLESS_RESTART_PATCH
 
 enum {
+	#if BAR_ALSA_PATCH
+	ClkAlsaButton,
+	#endif // BAR_ALSA_PATCH
 	#if BAR_STATUSBUTTON_PATCH
 	ClkButton,
 	#endif // BAR_STATUSBUTTON_PATCH
