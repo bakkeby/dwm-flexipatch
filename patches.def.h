@@ -14,6 +14,22 @@
  * Bar modules
  */
 
+/* Provides a utility to interface with ALSA, with volume as a percentage in the bar.
+ *
+ * To enable a slider adjustment popup window, enable BAR_ALSABUTTON_PATCH.
+ * Clicking the plugin in the bar will open a slider to adjust the volume.
+ *
+ * NOTE: Requires correct selection of ALSA device and control.
+ * By default, uses the "default" device and "Master" control.
+ * This may work, if you have set your device as default, but can be changed.
+ * Change the device within patch options in config.def.h.
+ */
+#define BAR_ALSA_PATCH 0
+
+/* Adds a popup slider window for the alsa patch to control volume and mute state.
+ */
+#define BAR_ALSABUTTON_PATCH 0
+
 /* Enhanced taskbar that shows the titles of all visible windows in the status bar
  * and allows focus / hiding / unhiding of windows by clicking on the status bar.
  * Awesomebar takes precedence over fancybar.
