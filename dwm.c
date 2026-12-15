@@ -2606,7 +2606,7 @@ manage(Window w, XWindowAttributes *wa)
 	settings_restored = restoreclientstate(c);
 	#endif // SEAMLESS_RESTART_PATCH
 	#if BAR_WINICON_PATCH
-	updateicon(c);
+	update_netwmicon(c);
 	#endif // BAR_WINICON_PATCH
 	updatetitle(c);
 
@@ -3124,7 +3124,7 @@ propertynotify(XEvent *e)
 		#endif // DECORATION_HINTS_PATCH
 		#if BAR_WINICON_PATCH
 		else if (ev->atom == netatom[NetWMIcon]) {
-			updateicon(c);
+			update_netwmicon(c);
 			if (c == c->mon->sel)
 				drawbar(c->mon);
 		}

@@ -6,7 +6,7 @@ static uint32_t prealpha(uint32_t p) {
 }
 
 Picture
-geticonprop(Window win, unsigned int *picw, unsigned int *pich)
+get_netwmicon(Window win, unsigned int *picw, unsigned int *pich)
 {
 	int format;
 	unsigned long n, extra, *p = NULL;
@@ -53,14 +53,14 @@ geticonprop(Window win, unsigned int *picw, unsigned int *pich)
 	uint32_t i, *bstp32 = (uint32_t *)bstp;
 	for (sz = w * h, i = 0; i < sz; ++i) bstp32[i] = prealpha(bstp[i]);
 
-	Picture ret = drw_picture_create_resized(drw, (char *)bstp, w, h, icw, ich);
+	Picture ret = make_resized_icon(drw, (char *)bstp, w, h, icw, ich);
 	XFree(p);
 
 	return ret;
 }
 
 Picture
-drw_picture_create_resized(Drw *drw, char *src, unsigned int srcw, unsigned int srch, unsigned int dstw, unsigned int dsth) {
+make_resized_icon(Drw *drw, char *src, unsigned int srcw, unsigned int srch, unsigned int dstw, unsigned int dsth) {
 	Pixmap pm;
 	Picture pic;
 	GC gc;
@@ -121,7 +121,7 @@ drw_picture_create_resized(Drw *drw, char *src, unsigned int srcw, unsigned int 
 }
 
 void
-drw_pic(Drw *drw, int x, int y, unsigned int w, unsigned int h, Picture pic)
+draw_icon(Drw *drw, int x, int y, unsigned int w, unsigned int h, Picture pic)
 {
 	if (!drw)
 		return;
@@ -138,8 +138,8 @@ freeicon(Client *c)
 }
 
 void
-updateicon(Client *c)
+update_netwmicon(Client *c)
 {
 	freeicon(c);
-	c->icon = geticonprop(c->win, &c->icw, &c->ich);
+	c->icon = get_netwmicon(c->win, &c->icw, &c->ich);
 }
