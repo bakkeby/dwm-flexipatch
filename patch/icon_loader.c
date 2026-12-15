@@ -126,7 +126,7 @@ draw_icon(Drw *drw, int x, int y, unsigned int w, unsigned int h, Picture pic)
 {
 	if (!drw)
 		return;
-	XRenderComposite(drw->dpy, PictOpOver, pic, None, drw->picture, 0, 0, 0, 0, x, y, w, h);
+	XRenderComposite(drw->dpy, PictOpOver, pic, None, drw->iconpic, 0, 0, 0, 0, x, y, w, h);
 }
 
 void
