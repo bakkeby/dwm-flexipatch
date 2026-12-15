@@ -1,4 +1,5 @@
-static uint32_t prealpha(uint32_t p) {
+uint32_t premultiply_alpha(uint32_t p)
+{
 	uint8_t a = p >> 24u;
 	uint32_t rb = (a * (p & 0xFF00FFu)) >> 8u;
 	uint32_t g = (a * (p & 0x00FF00u)) >> 8u;
@@ -51,7 +52,7 @@ get_netwmicon(Window win, unsigned int *picw, unsigned int *pich)
 	*picw = icw; *pich = ich;
 
 	uint32_t i, *bstp32 = (uint32_t *)bstp;
-	for (sz = w * h, i = 0; i < sz; ++i) bstp32[i] = prealpha(bstp[i]);
+	for (sz = w * h, i = 0; i < sz; ++i) bstp32[i] = premultiply_alpha(bstp[i]);
 
 	Picture ret = make_resized_icon(drw, (char *)bstp, w, h, icw, ich);
 	XFree(p);
@@ -129,7 +130,7 @@ draw_icon(Drw *drw, int x, int y, unsigned int w, unsigned int h, Picture pic)
 }
 
 void
-freeicon(Client *c)
+free_clienticon(Client *c)
 {
 	if (c->icon) {
 		XRenderFreePicture(dpy, c->icon);
@@ -140,6 +141,6 @@ freeicon(Client *c)
 void
 update_netwmicon(Client *c)
 {
-	freeicon(c);
+	free_clienticon(c);
 	c->icon = get_netwmicon(c->win, &c->icw, &c->ich);
 }

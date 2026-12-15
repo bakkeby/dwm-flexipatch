@@ -4758,7 +4758,7 @@ unmanage(Client *c, int destroyed)
 	detach(c);
 	detachstack(c);
 	#if BAR_WINICON_PATCH
-	freeicon(c);
+	free_clienticon(c);
 	#endif // BAR_WINICON_PATCH
 	if (!destroyed) {
 		wc.border_width = c->oldbw;
