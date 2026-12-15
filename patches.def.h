@@ -795,6 +795,11 @@
  */
 #define GAMES_PATCH 0
 
+/* Originally this was the winicon patch, but is now an interface for loading icons.
+ * Patches that require this, set above, will auto-enable this patch as necessary.
+ */
+#define ICONLOADER_PATCH BAR_WINICON_PATCH
+
 /* This patch provides a keybinding to rotate all clients in the currently selected
  * area (master or stack) without affecting the other area.
  * https://dwm.suckless.org/patches/inplacerotate/
