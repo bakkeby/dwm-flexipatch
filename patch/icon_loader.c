@@ -6,6 +6,87 @@ uint32_t premultiply_alpha(uint32_t p)
 	return (rb & 0xFF00FFu) | (g & 0x00FF00u) | (a << 24u);
 }
 
+Picture get_fileicon_imlib(const char *path, unsigned int *picw, unsigned int *pich)
+{
+	Imlib_Image image;
+	DATA32 *data;
+	uint32_t *pixels;
+	int w, h;
+	unsigned int icw, ich;
+	size_t i, count;
+	Picture icon;
+
+	image = imlib_load_image(path);
+	if (!image)
+		return None;
+
+	imlib_context_set_image(image);
+	w = imlib_image_get_width();
+	h = imlib_image_get_height();
+	count = (size_t)w * (size_t)h;
+
+	if (w < 1 || h < 1 ||
+			(size_t)w > SIZE_MAX / (size_t)h ||
+			count > SIZE_MAX / sizeof(uint32_t)) {
+			imlib_free_image();
+		return None;
+	}
+
+	data = imlib_image_get_data_for_reading_only();
+	if (!data) {
+		imlib_free_image();
+		return None;
+	}
+
+	pixels = ecalloc(count, sizeof(uint32_t));
+	for (i=0;i<count;++i) {
+		pixels[i] = premultiply_alpha(data[i]);
+	}
+
+	if (w <= h) {
+		icw = (unsigned int)((uint64_t)w * ICONSIZE / h);
+		ich = ICONSIZE;
+	}
+	else {
+		icw = ICONSIZE;
+		ich = (unsigned int)((uint64_t)h * ICONSIZE / w);
+	}
+	if (!icw) icw = 1;
+	if (!ich) ich = 1;
+	*picw = icw;
+	*pich = ich;
+
+	icon = make_resized_icon(drw, (char*)pixels,
+													(unsigned int)w, (unsigned int)h, icw, ich);
+
+	free(pixels);
+	imlib_free_image();
+
+	return icon;
+}
+
+Picture
+get_fileicon(const char *path, unsigned int *picw, unsigned int *pich)
+{
+	if (!path)
+		return None;
+	struct stat stbuf;
+	if (stat(path, &stbuf) == -1 || S_ISDIR(stbuf.st_mode) || strlen(path) <= 2) {
+		fprintf(stderr, "get_fileicon: not a file: %s\n", path);
+		return None; /* not a file or empty */
+	}
+	Picture icon = None;
+#if 1
+	icon = get_fileicon_imlib(path, picw, pich);
+	if (icon != None)
+		return icon;
+#endif // IMLIB
+#if 0
+/* FARBFELD */
+#endif // FARBFELD
+	return icon;
+}
+
 Picture
 get_netwmicon(Window win, unsigned int *picw, unsigned int *pich)
 {
