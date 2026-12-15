@@ -132,7 +132,7 @@ draw_icon(Drw *drw, int x, int y, unsigned int w, unsigned int h, Picture pic)
 void
 free_clienticon(Client *c)
 {
-	if (c->icon) {
+	if (c->icon != None) {
 		XRenderFreePicture(dpy, c->icon);
 		c->icon = None;
 	}
