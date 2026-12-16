@@ -1,10 +1,20 @@
 static snd_mixer_t *mixer = NULL;
 static snd_mixer_elem_t *elem = NULL;
-#if BAR_ALSABUTTON_PATCH
+#if BAR_ALSASLIDER_PATCH
 /* x,y of bar icon/text, set in draw_alsabar, used by button for slider */
 static int alsaslider_x = 0;
 static int alsaslider_y = 0;
-#endif // BAR_ALSABUTTON_PATCH
+#endif // BAR_ALSASLIDER_PATCH
+/*
+#if BAR_ALSAICON_PATCH
+static Picture alsaicon = None;
+static int alsaiconwidth = 0;
+#else
+*/
+static char alsatext[8];
+/*
+#endif // BAR_ALSAICON_PATCH
+*/
 
 void alsa_init() {
 	if (mixer) return;
@@ -31,10 +41,25 @@ void alsa_init() {
 			alsa_exit();
 		}
 	}
+/*
+#if BAR_ALSAICON_PATCH
+	setalsaicon();
+#else
+*/
 	update_alsatext();
+/*
+#endif // BAR_ALSAICON_PATCH
+*/
 }
 
 void alsa_exit() {
+/*
+#if BAR_ALSAICON_PATCH
+	if (alsaicon != None)
+		iconloader_free(alsaicon);
+	alsaicon = None;
+#endif // BAR_ALSAICON_PATCH
+*/
 	if (!mixer)
 		return;
 	snd_mixer_close(mixer);
@@ -42,6 +67,20 @@ void alsa_exit() {
 	mixer = NULL;
 }
 
+/*
+#if BAR_ALSAICON_PATCH
+void setalsaicon() {
+	if (alsaicon != None)
+		iconloader_free(alsaicon);
+	unsigned int picw, pich;
+	alsaicon = iconloader_loadfromfile(alsaiconfile, ICONSIZE, &picw, &pich);
+	alsaiconwidth = (int)picw;
+}
+int width_alsabar(Bar *bar, BarArg *a) {
+	return alsaiconwidth;
+}
+#else
+*/
 void update_alsatext() {
 	if (!mixer) {
 		snprintf(alsatext, sizeof(alsatext), "???");
@@ -70,25 +109,39 @@ void update_alsatext() {
 int width_alsabar(Bar *bar, BarArg *a) {
 	return TEXTWM(alsatext);
 }
+/*
+#endif // BAR_ALSAICON_PATCH
+*/
 
 int draw_alsabar(Bar *bar, BarArg *a) {
-#if BAR_ALSABUTTON_PATCH
+#if BAR_ALSASLIDER_PATCH
 	alsaslider_x = a->x;
 	alsaslider_y = a->y+a->h;
-#endif // BAR_ALSABUTTON_PATCH
+#endif // BAR_ALSASLIDER_PATCH
 
+/*
+#if BAR_ALSAICON_PATCH
+	if (alsaicon == None)
+		return 0;
+	XRenderComposite(drw->dpy, PictOpOver, alsaicon, None, drw->picture, 0, 0, 0, 0, a->x, a->y, a->w, a->h);
+	return ICONSIZE;
+#else
+*/
 	update_alsatext();
 	return drw_text(drw, a->x, a->y, a->w, a->h, lrpad / 2, alsatext, 0, True);
+/*
+#endif // BAR_ALSAICON_PATCH
+*/
 }
 
 int click_alsabar(Bar *bar, Arg *arg, BarArg *a) {
+	alsa_init();
 	return ClkAlsaButton;
 }
 
-#if BAR_ALSABUTTON_PATCH
+#if BAR_ALSASLIDER_PATCH
 
 void launch_alsabar(const Arg *arg) {
-	alsa_init();
 	if (!mixer)
 		return;
 	const int x = alsaslider_x;
@@ -327,8 +380,14 @@ void run_slider(int x, int y, long vol, long min, long max, int muted) {
 				break;
 			}
 			XClearArea(dpy, window, 0, 0, 0, 0, True);
+			/*
+			#if !BAR_ALSAICON_PATCH
+			*/
 			update_alsatext();
 			drawbars();
+			/*
+			#endif // BAR_ALSAICON_PATCH
+			*/
 		}
 	}while(1);
 
@@ -336,4 +395,4 @@ void run_slider(int x, int y, long vol, long min, long max, int muted) {
 	XUngrabPointer(dpy, CurrentTime);
 	XDestroyWindow(dpy, window);
 }
-#endif // BAR_ALSABUTTON_PATCH
+#endif // BAR_ALSASLIDER_PATCH

@@ -5588,6 +5588,9 @@ main(int argc, char *argv[])
 	#if AUTOSTART_PATCH
 	runautostart();
 	#endif
+	#if BAR_ALSA_PATCH
+	alsa_init();
+	#endif
 	run();
 	#if BAR_CLOCK_PATCH
 	stop_clock();

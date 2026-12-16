@@ -12,6 +12,6 @@ static snd_mixer_elem_t *find_master(snd_mixer_t **mixer,
                                       const char *control_name);
 static long slider_value(int y, int top, int height, long min, long max);
 static void run_slider(int x, int y, long vol, long min, long max, int muted);
-#if BAR_ALSABUTTON_PATCH
+#if BAR_ALSASLIDER_PATCH
 static void launch_alsabar(const Arg *arg);
 #endif
