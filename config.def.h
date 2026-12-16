@@ -78,6 +78,13 @@ static const int dwmlogohpad            = 2;   /* horizontal padding of logo */
 #define ICONSIZE 20    /* icon size */
 #define ICONSPACING 5  /* space between icon and title */
 #endif // BAR_WINICON_PATCH
+#if BAR_WINICON_WMCLASSMAP_PATCH
+static const struct { const char *match; const char *path; } iconmap[] = {
+	{ "WM_CLASS(STRING)", "/usr/share/icons/apps/16/app.svg" },
+	//{ "st-256color", "/usr/share/icons/cyberpunk-technotronic-icon-theme/st.ff" },
+	//{ "st-256color", "/usr/share/icons/cyberpunk-technotronic-icon-theme/apps/16/st.svg" },
+};
+#endif // BAR_WINICON_WMCLASSMAP_PATCH
 #if FOCUSONCLICK_PATCH
 static const int focusonwheel            = 0;
 #endif // FOCUSONCLICK_PATCH

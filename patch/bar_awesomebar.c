@@ -80,7 +80,7 @@ draw_awesomebar(Bar *bar, BarArg *a)
 
 			#if BAR_WINICON_PATCH
 			if (ipad) {
-				drw_pic(drw, tx, a->y + (a->h - c->ich) / 2, c->icw, c->ich, c->icon);
+				draw_icon(drw, tx, a->y + (a->h - c->ich) / 2, c->icw, c->ich, c->icon);
 				tx += ipad;
 				tw -= ipad;
 			}

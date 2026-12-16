@@ -231,6 +231,12 @@
 /* Addon for the winicon patch - do not display window title if icon exists */
 #define BAR_WINICON_NOTITLE_PATCH 0
 
+/* Addon for the winicon patch - allows to specify an icon file for clients.
+ * This either overrides the icon that would be found, or provides one when missing.
+ * Edit the mapping in config.def.h to map a WM_CLASS to an icon file.
+ */
+#define BAR_WINICON_WMCLASSMAP_PATCH 0
+
 /* Show window title in bar */
 #define BAR_WINTITLE_PATCH 1
 
@@ -796,6 +802,11 @@
  * https://github.com/bakkeby/patches/wiki/steam
  */
 #define GAMES_PATCH 0
+
+/* Originally this was the winicon patch, but is now an interface for loading icons.
+ * Patches that require this, set above, will auto-enable this patch as necessary.
+ */
+#define ICONLOADER_PATCH BAR_WINICON_PATCH
 
 /* This patch provides a keybinding to rotate all clients in the currently selected
  * area (master or stack) without affecting the other area.
