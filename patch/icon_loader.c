@@ -1,4 +1,5 @@
-uint32_t premultiply_alpha(uint32_t p)
+uint32_t
+premultiply_alpha(uint32_t p)
 {
 	uint8_t a = p >> 24u;
 	uint32_t rb = (a * (p & 0xFF00FFu)) >> 8u;
@@ -6,7 +7,8 @@ uint32_t premultiply_alpha(uint32_t p)
 	return (rb & 0xFF00FFu) | (g & 0x00FF00u) | (a << 24u);
 }
 
-Picture get_fileicon_ff(const char *path, unsigned int *picw, unsigned int *pich)
+Picture
+get_fileicon_ff(const char *path, unsigned int *picw, unsigned int *pich)
 {
 	uint32_t *pixels = NULL;
 	int w, h;
@@ -24,7 +26,7 @@ Picture get_fileicon_ff(const char *path, unsigned int *picw, unsigned int *pich
 			memcmp(header, "farbfeld", 8) != 0) {
 		//fprintf(stderr, "get_fileicon_ff: \"%s\" not a farbfeld image\n", path);
 		fclose(iconfile);
-			return None;
+		return None;
 	}
 
 	icw = w = ((uint32_t)header[8] << 24) |
@@ -84,7 +86,8 @@ Picture get_fileicon_ff(const char *path, unsigned int *picw, unsigned int *pich
 }
 
 //#if HAVE_IMLIB
-Picture get_fileicon_imlib(const char *path, unsigned int *picw, unsigned int *pich)
+Picture
+get_fileicon_imlib(const char *path, unsigned int *picw, unsigned int *pich)
 {
 	Imlib_Image image;
 	DATA32 *data;
@@ -259,7 +262,8 @@ get_netwmicon(Window win, unsigned int *picw, unsigned int *pich)
 }
 
 Picture
-make_resized_icon(Drw *drw, char *src, unsigned int srcw, unsigned int srch, unsigned int dstw, unsigned int dsth) {
+make_resized_icon(Drw *drw, char *src, unsigned int srcw, unsigned int srch, unsigned int dstw, unsigned int dsth)
+{
 	Pixmap pm;
 	Picture pic;
 	GC gc;
