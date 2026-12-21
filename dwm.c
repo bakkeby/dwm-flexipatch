@@ -3825,8 +3825,6 @@ setfullscreen(Client *c, int fullscreen)
 		resizeclient(c, c->x, c->y, c->w, c->h);
 		arrange(m);
 	}
-
-	resizeclient(c, c->x, c->y, c->w, c->h);
 }
 #endif // FAKEFULLSCREEN_CLIENT_PATCH
 
