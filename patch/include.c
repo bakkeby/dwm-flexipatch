@@ -299,6 +299,9 @@
 #if SIZEHINTS_RULED_PATCH
 #include "sizehints_ruled.c"
 #endif
+#if SLIDER_PATCH
+#include "slider.c"
+#endif
 #if SORTSCREENS_PATCH
 #ifdef XINERAMA
 #include "sortscreens.c"

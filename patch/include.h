@@ -301,6 +301,9 @@
 #if SIZEHINTS_RULED_PATCH
 #include "sizehints_ruled.h"
 #endif
+#if SLIDER_PATCH
+#include "slider.h"
+#endif
 #if SORTSCREENS_PATCH
 #ifdef XINERAMA
 #include "sortscreens.h"
