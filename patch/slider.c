@@ -47,6 +47,9 @@ run_slider(int x, int y, slider_settings *slider)
 	if (x < 0)
 		x = 0;
 
+	if (x + width > selmon->mx + selmon->mw)
+		x = selmon->mx + selmon->mw - width;
+
 	#if BAR_BORDER_PATCH
 	y = (topbar)?
 		y + borderpx + barborderpx :
