@@ -1226,6 +1226,12 @@
  */
 #define SIZEHINTS_ISFREESIZE_PATCH 0
 
+/* Some patches may make use of a slider popup to modify range-values.
+ * This patch is auto-enabled when such a patch is enabled above.
+#define SLIDER_PATCH BAR_ALSASLIDER_PATCH || BAR_BRIGHTNESS_PATCH
+ */
+#define SLIDER_PATCH 0
+
 /* In a multi-head setup monitor 0 is by default the primary screen, with the left and right
  * screen being monitor 1 and 2 respectively. This patch sorts screens left to right (or
  * top to bottom in a vertical layout) which aims to address some inconsistencies when it
