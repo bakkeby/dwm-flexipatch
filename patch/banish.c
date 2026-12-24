@@ -46,8 +46,8 @@ hidecursor(const Arg *arg)
 	XFixesHideCursor(dpy, root);
 	if (getrootptr(&mouse_x, &mouse_y)) {
 		XWarpPointer(dpy, None, root, 0, 0, 0, 0, selmon->mx + selmon->mw,
-		            (topbar)? selmon->my + selmon->bar->bh + 1
-                : selmon->my + selmon->mh - selmon->bar->bh - 1);
+		              (topbar)? selmon->my + selmon->bar->bh + 1
+		              : selmon->my + selmon->mh - selmon->bar->bh - 1);
 	}
 
 	cursor_hidden = 1;
