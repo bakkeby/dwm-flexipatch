@@ -36,7 +36,7 @@ typedef struct {
 	#endif // BAR_ALPHA_PATCH
 	Drawable drawable;
 	#if BAR_WINICON_PATCH
-	Picture picture;
+	Picture iconpic;
 	#endif // BAR_WINICON_PATCH
 	GC gc;
 	Clr *scheme;

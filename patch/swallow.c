@@ -41,7 +41,7 @@ swallow(Client *p, Client *c)
 		(unsigned char *) &(p->win), 1);
 
 	#if BAR_WINICON_PATCH
-	updateicon(p);
+	update_netwmicon(p);
 	#endif
 	updatetitle(p);
 	s = scanner ? c : p;
@@ -92,7 +92,7 @@ unswallow(Client *c)
 	/* unfullscreen the client */
 	setfullscreen(c, 0);
 	#if BAR_WINICON_PATCH
-	updateicon(c);
+	update_netwmicon(c);
 	#endif
 	updatetitle(c);
 	arrange(c->mon);
