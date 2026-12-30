@@ -1519,8 +1519,10 @@ clientmessage(XEvent *e)
 			}
 		}
 		#else
-		if (c != selmon->sel && !c->isurgent)
+		if (c != selmon->sel && !c->isurgent) {
 			seturgent(c, 1);
+			drawbars();
+		}
 		#endif // FOCUSONNETACTIVE_PATCH
 	}
 }
