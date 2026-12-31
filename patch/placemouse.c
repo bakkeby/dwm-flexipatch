@@ -20,7 +20,7 @@ moveorplace(const Arg *arg) {
 void
 placemouse(const Arg *arg)
 {
-	int x, y, px, py, ocx, ocy, ntag = -1, nx = -9999, ny = -9999, freemove = 0, order = 0;
+	int x, y, px, py, ocx, ocy, nx = -9999, ny = -9999, freemove = 0, order = 0;
 	Client *c, *r = NULL, *at;
 	Monitor *m;
 	XEvent ev;
