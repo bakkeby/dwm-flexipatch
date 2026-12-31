@@ -86,6 +86,8 @@ placemouse(const Arg *arg)
 				attachmode = 0; // below
 
 			if ((r && r != prevr) || (attachmode != prevattachmode)) {
+				if (attachmode && nexttiled(c->next) == r) break;
+				if (!attachmode && nexttiled(r->next) == c) break;
 				detachstack(c);
 				detach(c);
 				if (c->mon != r->mon) {
@@ -109,6 +111,7 @@ placemouse(const Arg *arg)
 					r->next = c;
 				}
 
+				r->mon->sel = c;
 				attachstack(c);
 				arrangemon(r->mon);
 				prevr = r;
