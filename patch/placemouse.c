@@ -1,3 +1,14 @@
+int ordercmp(Client *a, Client *b) {
+	Client *c;
+
+	if (a->mon != b->mon) return 0;
+	for (c = nexttiled(a->mon->clients); c; c = nexttiled(c->next)) {
+		if (c == a) return 1;
+		else if (c == b) return -1;
+	}
+	return 0;
+}
+
 void
 moveorplace(const Arg *arg) {
 	if ((!selmon->lt[selmon->sellt]->arrange || (selmon->sel && selmon->sel->isfloating)))
@@ -9,14 +20,12 @@ moveorplace(const Arg *arg) {
 void
 placemouse(const Arg *arg)
 {
-	int x, y, px, py, ocx, ocy, nx = -9999, ny = -9999, freemove = 0;
-	Client *c, *r = NULL, *at, *prevr;
+	int x, y, px, py, ocx, ocy, nx = -9999, ny = -9999, freemove = 0, order = 0;
+	Client *c, *r = NULL, *at;
 	Monitor *m;
 	XEvent ev;
 	XWindowAttributes wa;
 	Time lasttime = 0;
-	int attachmode, prevattachmode;
-	attachmode = prevattachmode = -1;
 
 	if (!(c = selmon->sel) || !c->mon->lt[c->mon->sellt]->arrange) /* no support for placemouse when floating layout is used */
 		return;
@@ -79,42 +88,31 @@ placemouse(const Arg *arg)
 			if (!r || r == c)
 				break;
 
-			if ((((float)(r->y + r->h - py) / r->h) > ((float)(r->x + r->w - px) / r->w)
-			    	&& (abs(r->y - py) < r->h / 2)) || (abs(r->x - px) < r->w / 2))
-				attachmode = 1; // above
-			else
-				attachmode = 0; // below
-
-			if ((r && r != prevr) || (attachmode != prevattachmode)) {
-				detachstack(c);
-				detach(c);
-				if (c->mon != r->mon) {
-					arrangemon(c->mon);
-					c->tags = r->mon->tagset[r->mon->seltags];
-				}
-
-				c->mon = r->mon;
-				r->mon->sel = r;
-
-				if (attachmode) {
-					if (r == r->mon->clients)
-						attach(c);
-					else {
-						for (at = r->mon->clients; at->next != r; at = at->next);
-						c->next = at->next;
-						at->next = c;
-					}
-				} else {
-					c->next = r->next;
-					r->next = c;
-				}
-
-				attachstack(c);
-				arrangemon(r->mon);
-				prevr = r;
-				prevattachmode = attachmode;
+			order = ordercmp(c, r);
+			detachstack(c);
+			detach(c);
+			if (c->mon != r->mon) {
+				arrangemon(c->mon);
+				c->tags = r->mon->tagset[r->mon->seltags];
 			}
-			break;
+			c->mon = r->mon;
+
+			if (order >= 0) {
+				c->next = r->next;
+				r->next = c;
+			} else {
+				if (r == r->mon->clients)
+					attach(c);
+				else {
+					for (at = r->mon->clients; at->next != r; at = at->next);
+					c->next = at->next;
+					at->next = c;
+				}
+			}
+
+			c->mon->sel = c;
+			attachstack(c);
+			arrangemon(c->mon);
 		}
 	} while (ev.type != ButtonRelease);
 	XUngrabPointer(dpy, CurrentTime);
